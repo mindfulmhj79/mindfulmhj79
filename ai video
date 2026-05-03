@@ -1,0 +1,25 @@
+import replicate
+
+prompt = """
+cinematic short video of a futuristic city at sunset,
+smooth camera movement,
+high quality lighting,
+realistic details,
+4k style
+"""
+
+output = replicate.run(
+    "stability-ai/stable-video-diffusion",
+    input={
+        "prompt": prompt,
+        "num_frames": 24,
+        "fps": 6,
+        "motion_bucket_id": 127
+    }
+)
+
+# Video opslaan
+with open("ai_video.mp4", "wb") as f:
+    f.write(output.read())
+
+print("✅ Video opgeslagen als ai_video.mp4")
